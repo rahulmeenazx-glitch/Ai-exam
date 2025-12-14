@@ -1,0 +1,72 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Online Exam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0}
+.header{background:#1a73e8;color:#fff;padding:10px;text-align:center}
+.box{max-width:900px;margin:auto;background:#fff;padding:15px}
+.option{padding:10px;margin:8px 0;background:#eee;border-radius:5px}
+button{padding:10px;background:#1a73e8;color:#fff;border:none;border-radius:5px}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>AI Online Exam</h2>
+<span id="timer">⏱ 10:00</span>
+</div>
+
+<div class="box">
+<input id="topic" placeholder="GK / Agriculture" style="padding:10px;width:300px">
+<button onclick="startExam()">Generate Exam</button>
+<p id="msg"></p>
+
+<h3 id="q"></h3>
+<div id="ops"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<script>
+let quiz=[],i=0,score=0;
+
+const demoQuiz=[
+ {q:"भारत की राजधानी?",o:["दिल्ली","मुंबई","जयपुर","लखनऊ"],a:0},
+ {q:"ताजमहल कहाँ है?",o:["आगरा","दिल्ली","जयपुर","लखनऊ"],a:0},
+ {q:"राष्ट्रीय पशु?",o:["बाघ","शेर","हाथी","घोड़ा"],a:0}
+];
+
+function startExam(){
+ document.getElementById("msg").innerText=
+ "⚠️ Local file detected → Demo exam loaded";
+ quiz=demoQuiz;
+ load();
+}
+
+function load(){
+ document.getElementById("q").innerText=quiz[i].q;
+ let h="";
+ quiz[i].o.forEach((x,idx)=>{
+  h+=`<div class="option" onclick="check(${idx})">${x}</div>`;
+ });
+ document.getElementById("ops").innerHTML=h;
+}
+
+function check(x){
+ if(x===quiz[i].a) score++;
+}
+
+function next(){
+ i++;
+ if(i<quiz.length) load();
+ else document.body.innerHTML=
+ `<h2 style="text-align:center">Result</h2>
+  <p style="text-align:center">Score: ${score}/${quiz.length}</p>`;
+}
+</script>
+
+</body>
+</html>
